@@ -1,7 +1,15 @@
 ## Introduction
 
+In game development, optimizing rendering performance is extremely important to ensure smooth and efficient operation of interactive applications. With the complexity of modern game environments and the increasing demand for immersive experiences, a big challenge for developers is maximizing visual quality while maintaining acceptable performance levels across various hardware platforms.
+
+Unity comes with a range of built-in tools and techniques to deal with these optimization challenges. Among these, frustum culling, occlusion culling, and Level of Detail (LOD) are widely-used methods for managing rendering workload and improving performance.
+
 ## Frustum Culling
+Frustum culling is an optimization technique used in real-time rendering engines like Unity to improve performance by rendering only the objects that are within the camera's view frustum. The [view frustum](https://docs.unity3d.com/Manual/UnderstandingFrustum.html) is the portion of the scene that is visible to the camera, which is defined by a pyramid-shaped volume extending from the camera's position. By ignoring objects outside this volume, frustum culling reduces unnecessary rendering overhead and ensures that only the current visible portions of the scene are processed by the graphics pipeline. This technique is extremely handy in scenes with large environments, where rendering everything would greatly impact performance. 
+Fortunately, frustum culling is enabled by default in Unity, although it does not check whether a Renderer is blocked by other GameObjects. This however, can be tackled by the next technique mentioned, occlusion culling.
 
 ## Occlusion Culling
+Occlusion culling aims to reduce rendering workload by avoiding rendering objects that are not visible due to obstructions in the scene. Unlike frustum culling, which only calculated whether GameObjects are within the camera's view frustum, occlusion culling takes into account objects that block the view of other objects. By identifying occluded objects and preventing them from being rendered, occlusion culling effectively reduces the number of objects processed by the graphics pipeline, leading to improved performance. This technique is especially beneficial in scenes with complex geometry and overlapping objects, where traditional frustum culling alone may not suffice to achieve optimal performance.
 
 ## Level Of Detail (LOD)
+Level of Detail (LOD) is a rendering optimization technique that dynamically adjusts the level of detail of objects based on their distance from the camera. The concept behind LOD is to render objects with lower polygon counts or simpler representations when they are far away from the camera, gradually increasing the level of detail as they move closer. By prioritizing visual fidelity where it matters most and conserving resources where details are less discernible, LOD helps maintain a balance between visual quality and performance. This technique is commonly used in environments with large open spaces or numerous objects, such as open-world games and simulations, to ensure smooth performance without sacrificing visual fidelity.
