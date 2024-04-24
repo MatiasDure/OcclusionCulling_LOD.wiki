@@ -125,8 +125,76 @@ When reading graphs that contain the triangle count on the vertical axis, the va
 
 ### Occlusion Culling
 
+**Scenario 1: Empty Room** This scenario is used as a baseline, as well as to check how occlusion culling performs in the absence of objects in the scene. 
+
+_FPS Trends:_
+The scenario with occlusion culling disabled maintains higher FPS values throughout most of the elapsed time compared to the scenario with occlusion culling enabled. Both scenarios display fluctuations in FPS values over time, but occlusion culling disabled consistently maintains a performance advantage.
+
+_Triangle Count Trends:_
+With no objects present, triangle counts remain consistently low and stable for both occlusion culling enabled and disabled scenarios. The stability and similar triangle count suggests that the performance differences observed in FPS are not due to varying rendering complexities but are likely influenced by other factors.
+
+_Conclusion:_
+Using the data as guide, it can be seen that there is no performance advantage by using occlusion culling in an scene with little amount of objects. On the contrary, there is a performance impact which could be associated to the culling operations performed against the baked data.
+
+![image](https://github.com/MatiasDure/OcclusionCulling_LOD/assets/91970565/a805e7f6-5729-4619-8250-d96c6866e6a4)
+
+**Scenario 2: Room with low-poly objects** This scenario is used to assess how occlusion culling performs with multiple low-poly objects in a scene. 
+
+_FPS Trends:_
+Both occlusion culling enabled and disabled scenarios maintain similar FPS values throughout most of the elapsed time. The similarity suggests that occlusion culling may not be significantly impacting performance in this scenario.
+
+_Triangle Count Trends:_
+In the occlusion culling disabled scenario, the triangle count is clearly higher compared to the occlusion culling enabled scenario.
+Despite the higher triangle count, FPS values remain similar between the two scenarios, which hint that other factors may be influencing performance more than the rendering complexity alone.
+
+_Conclusion:_
+The similar FPS values between occlusion culling enabled and disabled scenarios imply that occlusion culling may not be providing a significant performance benefit in the low poly object scenario. The higher triangle count in the occlusion culling disabled scenario hint that the overhead of occlusion culling may not be necessary in situations where rendering complexity is low. Investigating the factors that influence performance in low poly object scenarios, like the CPU or GPU bottlenecks, might provide a better image into optimizing performance more effectively.
+
+![image](https://github.com/MatiasDure/OcclusionCulling_LOD/assets/91970565/1f2fe6ec-b6d4-44da-8a5f-34052600621b)
+
+**Scenario 3: Room with high-poly objects** This scenario is used to determine how occlusion culling performs with high-poly objects in a scene. 
+
+_FPS Trends:_
+With high poly objects in the room, occlusion culling enabled scenarios maintain more stable FPS values compared to occlusion culling disabled scenarios throughout most of the test duration. Towards the end of the test, the occlusion culling disabled scenario experiences a sharp decline in FPS, which hints the performance implications of not utilizing occlusion culling, mainly in scenarios with high poly object complexity.
+
+_Triangle Count Trends:_
+Occlusion culling disabled scenarios display more dynamic changes in triangle count, which is caused by frustum culling. Having occlusion culling enabled on the other hand, avoids these drastic changes because of it's nature of disregarding objects that are placed behind other objects, which often occurs in this room-like environment.  
+
+_Conclusion:_
+The occlusion culling enabled scenario demonstrated better FPS stability and performance, when used in scenarios with high poly object complexity, where the impact of not using occlusion culling clearly becomes more apparent.
+
+![image](https://github.com/MatiasDure/OcclusionCulling_LOD/assets/91970565/3d8a85d9-48a2-4859-9c15-f8efee1d3d17)
+
 ### Level of Detail
 
+**Scenarios 1 - 6**:
 
-![image](https://github.com/MatiasDure/OcclusionCulling_LOD/assets/91970565/832a905f-7c1d-4eb2-afbe-19db64e9f468)
-![image](https://github.com/MatiasDure/OcclusionCulling_LOD/assets/91970565/f23708a9-0f71-4650-9f86-17aea2df43d1)
+_FPS Trends:_
+Initially and as time progresses, both LOD enabled and disabled scenarios have similar fps values.
+
+_Triangle Count Trends:_
+As expected, here is were we can notice notable differences. The triangle counts for both, LOD enabled and disabled scenario, start with similar count value, but have very different fluctuations over time. 
+
+The LOD enabled scenarios exhibit more dynamic movement. This is because the farther away a GameObject is from the camera, the less detailed (less triangles) the GameObject is. This explains the downward trends for LOD enabled scenarios. 
+
+For LOD disabled scenarios, Unity by default uses the same amount of triangles for both close up and far away distances, which explains the horizontal trend lines between scenarios.
+
+**Scenario 7**:
+
+_FPS Trends:_
+The significant FPS drop in the last LOD disabled scenario towards the end of the test demonstrates the potential performance impact of not utilizing LOD, especially in scenarios where scenes are quite complex.
+
+![image](https://github.com/MatiasDure/OcclusionCulling_LOD/assets/91970565/52f914cd-5984-4641-938f-4b72f94e02f5)
+
+_Conclusion:_
+The data gathered indicates that making use of LOD to optimize rendering performance does not offer big performance gains when used in non-complex scenes. On the other hand, it does highlight the potential performance impact of not utilizing LOD in scenarios with high scene complexity. 
+
+## Conclusion
+
+Optimizing performance using techniques like Level of Detail (LOD) and Occlusion Culling can be really effective when used wisely. However, their impact on performance can vary depending on the context and scene. When used appropriately, they can significantly reduce the burden on the GPU, which can improve frame rates.
+
+While LOD and Occlusion Culling can provide performance gains in certain scenarios, they may not always provide noticeable improvements. In some cases, the overhead of implementing these techniques may be greater than their performance benefits, especially in scenes with low rendering complexity or minimal occlusion opportunities.
+
+Based on the results, these tools are excellent for maintaining consistent performance across different scene complexities. Rather than focusing on performance gains, they can also be used to help guarantee smooth and consistent frame rates.
+
+Developers should investigate the trade-offs and performance consequences of implementing LOD and Occlusion Culling in their Unity projects. Profiling when utilizing these tools is a good strategy to determine whether it would benefitial.
