@@ -203,7 +203,7 @@ Developers should investigate the trade-offs and performance consequences of imp
 
 ## Hardware Specifications
 
-_CPU:_
-_GPU:_
-_RAM:_
-_Storage:_
+_CPU:_ Ryzen 7 4800H
+_GPU:_ NVIDIA GeForce RTX 2060
+_RAM:_ 16GB DDR4
+_Storage:_ 512GB PCIe SSD
