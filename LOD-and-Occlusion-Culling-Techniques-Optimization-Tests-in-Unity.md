@@ -201,8 +201,9 @@ Based on the results, these tools are excellent for maintaining consistent perfo
 
 Developers should investigate the trade-offs and performance consequences of implementing LOD and Occlusion Culling in their Unity projects. Profiling when utilizing these tools is a good strategy to determine whether it would benefitial.
 
-## Hardware Specifications
+## Laptop Specifications
 
+_OS_: Windows 10 Home
 _CPU:_ Ryzen 7 4800H
 _GPU:_ NVIDIA GeForce RTX 2060
 _RAM:_ 16GB DDR4
