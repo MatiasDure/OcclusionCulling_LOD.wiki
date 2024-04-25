@@ -200,3 +200,10 @@ While LOD and Occlusion Culling can provide performance gains in certain scenari
 Based on the results, these tools are excellent for maintaining consistent performance across different scene complexities. Rather than focusing on performance gains, they can also be used to help guarantee smooth and consistent frame rates.
 
 Developers should investigate the trade-offs and performance consequences of implementing LOD and Occlusion Culling in their Unity projects. Profiling when utilizing these tools is a good strategy to determine whether it would benefitial.
+
+## Hardware Specifications
+
+_CPU:_
+_GPU:_
+_RAM:_
+_Storage:_
