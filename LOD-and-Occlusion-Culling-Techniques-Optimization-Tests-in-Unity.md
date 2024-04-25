@@ -4,7 +4,7 @@ In game development, optimizing rendering performance is extremely important to 
 
 Unity comes with a range of built-in tools and techniques to deal with these optimization challenges. Among these, frustum culling, occlusion culling, and Level of Detail (LOD) are widely-used methods for managing rendering workload and improving performance. 
 
-The techniques mentioned above will be explained and their performance impact (gains and losses) will be measured in different test scenarios to understand their strengths and weaknesses, and when to best apply them.
+The techniques mentioned above will be explained and their performance impact, gains and losses, will be measured in different test scenarios to understand their strengths and weaknesses, and when to best apply them.
 
 ## Frustum Culling
 
