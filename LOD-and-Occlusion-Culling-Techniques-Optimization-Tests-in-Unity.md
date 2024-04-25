@@ -203,7 +203,7 @@ Developers should investigate the trade-offs and performance consequences of imp
 
 ## Laptop Specifications
 
-_OS_: Windows 10 Home
+_OS_: Windows 11 Home
 
 _CPU:_ Ryzen 7 4800H
 
