@@ -175,7 +175,7 @@ _FPS Trends:_
 Initially and as time progresses, both LOD enabled and disabled scenarios have similar fps values.
 
 _Triangle Count Trends:_
-As expected, here is were we can notice notable differences. The triangle counts for both, LOD enabled and disabled scenario, start with similar count value, but have very different fluctuations over time. 
+As expected, here is where we can see notable differences. The triangle counts for both, LOD enabled and disabled scenario, start with similar count values, but have very different fluctuations over time. 
 
 The LOD enabled scenarios exhibit more dynamic movement. This is because the farther away a GameObject is from the camera, the less detailed (less triangles) the GameObject is. This explains the downward trends for LOD enabled scenarios. 
 
